@@ -32,3 +32,7 @@ phases:
       # Push the versioned image to Amazon ECR.
       - docker push "$REPOSITORY_URI:$IMAGE_TAG"
       - echo "Successfully pushed $REPOSITORY_URI:$IMAGE_TAG"
+
+# Automated CodeBuild pipeline for Coworking Analytics
+
+# Automated CodeBuild pipeline for Coworking Analytics
