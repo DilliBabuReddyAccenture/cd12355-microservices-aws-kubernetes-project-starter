@@ -1,0 +1,34 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: "us-east-1"
+    AWS_ACCOUNT_ID: "121462335749"
+    IMAGE_REPO_NAME: "coworking"
+    IMAGE_VERSION: "1.0"
+
+phases:
+  pre_build:
+    commands:
+      # Authenticate Docker with Amazon ECR.
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+
+      # Create a unique semantic version using the CodeBuild build number.
+      - IMAGE_TAG="${IMAGE_VERSION}.${CODEBUILD_BUILD_NUMBER}"
+      - REPOSITORY_URI="$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME"
+      - echo "Building image $REPOSITORY_URI:$IMAGE_TAG"
+
+  build:
+    commands:
+      # Build the Docker image from the analytics directory.
+      - docker build -t "$IMAGE_REPO_NAME:$IMAGE_TAG" ./analytics
+
+      # Tag the image for Amazon ECR.
+      - docker tag "$IMAGE_REPO_NAME:$IMAGE_TAG" "$REPOSITORY_URI:$IMAGE_TAG"
+
+  post_build:
+    commands:
+      # Push the versioned image to Amazon ECR.
+      - docker push "$REPOSITORY_URI:$IMAGE_TAG"
+      - echo "Successfully pushed $REPOSITORY_URI:$IMAGE_TAG"
