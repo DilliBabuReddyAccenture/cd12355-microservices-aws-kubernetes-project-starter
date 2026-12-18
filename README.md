@@ -2,7 +2,7 @@
 
 ## Overview
 The Coworking Space Analytics Service provides REST APIs for reporting user activity and coworking space usage. It is a Python Flask application deployed on Amazon EKS, backed by PostgreSQL.
-
+##-
 ## Technology Stack
 The application uses Python 3.10, Flask, SQLAlchemy, and PostgreSQL. Docker packages the application into a portable container image, Amazon ECR stores versioned images, and AWS CodeBuild automates image builds and publishing. Amazon EKS manages application deployment, Kubernetes Services provide network access, ConfigMaps manage non-sensitive configuration, and Secrets store database credentials. AWS CloudWatch Container Insights and Fluent Bit provide container monitoring and log collection.
 
