@@ -5,6 +5,6 @@ metadata:
 data:
   DB_NAME: "mydatabase"
   DB_USERNAME: "myuser"
-  DB_HOST: "postgresql-service"
+  DB_HOST: "coworking-db-postgresql"
   DB_PORT: "5432"
   APP_PORT: "5153"

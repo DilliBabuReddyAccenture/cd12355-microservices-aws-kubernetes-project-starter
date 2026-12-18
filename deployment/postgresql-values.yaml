@@ -1,0 +1,20 @@
+# PostgreSQL configuration for Coworking Analytics
+architecture: standalone
+
+auth:
+  username: myuser
+  database: mydatabase
+
+primary:
+  persistence:
+    enabled: true
+    storageClass: ebs-gp3
+    size: 1Gi
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
